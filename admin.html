@@ -3,218 +3,545 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Markazul Towbaa | Admin Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07130d">
+<title>Markazul Towbaa | Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#07130d;--panel:#102319;--gold:#d4b16a;--white:#f7f5ee;--muted:#aebcaf}
+:root{--bg:#07130d;--panel:#102319;--gold:#d4b16a;--white:#f7f5ee;--muted:#aebcaf;--line:#d4b16a44}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
-button,input,select{font:inherit}
-header{padding:20px;background:#030905;border-bottom:1px solid #d4b16a44;display:flex;justify-content:space-between;align-items:center;gap:10px}
-header h2{color:var(--gold);margin:0;font-size:18px}
-main{width:min(1050px,92%);margin:30px auto}
-.panel{background:var(--panel);padding:22px;border:1px solid #d4b16a44;border-radius:15px;margin-bottom:20px}
+button,input,select,textarea{font:inherit}
+header{background:#030905;padding:17px 4%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}
+header h2{color:var(--gold);font-size:17px}
+main{width:min(1100px,94%);margin:25px auto}
+.panel{background:var(--panel);padding:22px;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
 h3{color:var(--gold)}
-input,select{width:100%;padding:13px;margin:8px 0;background:#07130d;color:white;border:1px solid #526454;border-radius:8px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;background:#07130d;color:white;border:1px solid #526454;border-radius:8px}
+textarea{min-height:120px;resize:vertical}
+label{font-size:13px;color:var(--muted)}
 button{padding:12px 17px;background:var(--gold);color:#102015;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-button.danger{background:#a63c3c;color:white}
-button.secondary{background:#263d2c;color:white}
+.secondary{background:#294333;color:white}
+.danger{background:#a63c3c;color:white}
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.item{background:#07130d;padding:13px;border-radius:10px;border:1px solid #d4b16a33;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.item{background:#07130d;padding:15px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
 .item img{width:100%;height:150px;object-fit:cover;border-radius:7px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row button{margin-top:8px}
+#message,#loginMessage{padding:10px;color:var(--gold);overflow-wrap:anywhere}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.tabs button{background:#203a29;color:white}
+.tabs button.active{background:var(--gold);color:#102015}
 small,.muted{color:var(--muted)}
-#message{padding:12px;color:var(--gold)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+
 <header>
 <h2>☾ MARKAZUL TOWBAA</h2>
 <button id="logout" class="secondary hidden">Logout</button>
 </header>
 
 <main>
-<div id="login" class="panel">
+<section id="login" class="panel">
 <h2>Admin Login</h2>
-<p class="muted">Sign in with your authorized administrator account.</p>
-<input id="email" type="email" placeholder="Admin email" autocomplete="username">
-<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<p class="muted">Authorized administrator access only.</p>
+<label>Admin email</label>
+<input id="email" type="email" placeholder="Admin email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
 <button id="loginBtn">Login</button>
 <div id="loginMessage"></div>
-</div>
+</section>
 
 <div id="dashboard" class="hidden">
-<div class="panel">
+
+<section class="panel">
 <h2>Admin Dashboard</h2>
-<p class="muted">Manage Markazul Towbaa website media.</p>
+<p class="muted">Welcome to Markazul Towbaa Content Management System.</p>
 <div id="welcome"></div>
+</section>
+
+<div class="tabs">
+<button class="active" data-tab="content">Content</button>
+<button data-tab="upload">Media Upload</button>
+<button data-tab="manage">Manage Content</button>
 </div>
 
-<div class="panel">
-<h3>Upload Photos</h3>
-<input id="photos" type="file" accept="image/*" multiple>
-<button onclick="uploadFiles('photos','photos')">Upload Photos</button>
+<section id="content" class="panel">
+<h3>Add / Edit Website Information</h3>
+
+<label>Content Category</label>
+<select id="category">
+<option value="about">About Institution</option>
+<option value="founder">Founder</option>
+<option value="director">Director</option>
+<option value="teacher">Teacher</option>
+<option value="program">Educational Program</option>
+<option value="masjid">Masjid Towbaa</option>
+<option value="gallery">Photo Gallery</option>
+<option value="video">Video Gallery</option>
+<option value="recitation">Qur'an Recitation</option>
+<option value="news">News & Announcements</option>
+<option value="contact">Contact Information</option>
+<option value="other">Other</option>
+</select>
+
+<label>Language</label>
+<select id="language">
+<option value="en">English</option>
+<option value="om">Afaan Oromoo</option>
+<option value="ar">العربية</option>
+<option value="am">አማርኛ</option>
+</select>
+
+<label>Title / Name</label>
+<input id="title" placeholder="Enter title or person's name">
+
+<label>Description / Biography</label>
+<textarea id="body" placeholder="Write information here..."></textarea>
+
+<label>Image URL (optional)</label>
+<input id="imageUrl" placeholder="Upload an image in Media Upload or paste URL">
+
+<label>Media URL (optional)</label>
+<input id="mediaUrl" placeholder="Audio or video URL">
+
+<input id="editId" type="hidden">
+
+<div class="row">
+<button id="saveBtn">Save Information</button>
+<button id="clearBtn" class="secondary">Clear Form</button>
+</div>
+<div id="formMessage"></div>
+</section>
+
+<section id="upload" class="panel hidden">
+<h3>Upload Photos, Videos & Audio</h3>
+
+<label>Choose media type</label>
+<select id="uploadType">
+<option value="photos">Photos</option>
+<option value="videos">Videos</option>
+<option value="recitations">Qur'an Recitations / Audio</option>
+</select>
+
+<label>Select files</label>
+<input type="file" id="files" multiple accept="image/*">
+
+<label>Media title (optional)</label>
+<input id="uploadTitle" placeholder="Example: Director portrait">
+
+<button id="uploadBtn">Upload Selected Files</button>
+<div id="uploadMessage"></div>
+</section>
+
+<section id="manage" class="panel hidden">
+<h3>Manage Website Information</h3>
+
+<label>Filter by category</label>
+<select id="filter">
+<option value="">All Categories</option>
+<option value="about">About</option>
+<option value="founder">Founder</option>
+<option value="director">Director</option>
+<option value="teacher">Teachers</option>
+<option value="program">Programs</option>
+<option value="masjid">Masjid</option>
+<option value="gallery">Gallery</option>
+<option value="video">Videos</option>
+<option value="recitation">Recitations</option>
+<option value="news">News</option>
+<option value="contact">Contact</option>
+<option value="other">Other</option>
+</select>
+
+<button id="refreshBtn" class="secondary">Refresh</button>
+<div id="contentList" class="grid" style="margin-top:18px"></div>
+</section>
+
+<section class="panel">
+<h3>Storage Media</h3>
+<button id="refreshMedia" class="secondary">Refresh Uploaded Media</button>
+<div id="mediaList" class="grid" style="margin-top:15px"></div>
+</section>
+
 </div>
 
-<div class="panel">
-<h3>Upload Videos</h3>
-<input id="videos" type="file" accept="video/*" multiple>
-<button onclick="uploadFiles('videos','videos')">Upload Videos</button>
-</div>
-
-<div class="panel">
-<h3>Upload Qur'an Recitations</h3>
-<input id="audio" type="file" accept="audio/*" multiple>
-<button onclick="uploadFiles('audio','recitations')">Upload Audio</button>
-</div>
-
-<div class="panel">
-<h3>Uploaded Media</h3>
-<button class="secondary" onclick="loadMedia()">Refresh Media</button>
-<div id="mediaList" class="grid" style="margin-top:18px"></div>
-</div>
-</div>
 <div id="message"></div>
 </main>
 
 <script>
-const SUPABASE_URL = "https://sutmpvzmpgjahympccqj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_gJvMxt7I7EGARThjgpVhsw__hEIAMsj";
+const SUPABASE_URL="https://sutmpvzmpgjahympccqj.supabase.co";
+const SUPABASE_KEY="sb_publishable_gJvMxt7I7EGARThjgpVhsw__hEIAMsj";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const loginBox=document.getElementById("login");
-const dashboard=document.getElementById("dashboard");
-const logoutBtn=document.getElementById("logout");
+const $=id=>document.getElementById(id);
+let currentUser=null;
 
-function message(text){
- document.getElementById("message").textContent=text;
+function say(id,text){
+  $(id).textContent=text;
 }
 
-async function checkAdmin(){
- const {data:{session}}=await db.auth.getSession();
- if(!session){showLogin();return;}
- const {data:profile,error}=await db.from("profiles")
- .select("role").eq("id",session.user.id).single();
-
- if(error || profile?.role!=="admin"){
-  await db.auth.signOut();
-  showLogin();
-  document.getElementById("loginMessage").textContent=
-  "Administrator access is not authorized. Check your profiles table.";
-  return;
- }
- loginBox.classList.add("hidden");
- dashboard.classList.remove("hidden");
- logoutBtn.classList.remove("hidden");
- document.getElementById("welcome").textContent=
- "Signed in: "+session.user.email;
- loadMedia();
+function showDashboard(){
+  $("login").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("logout").classList.remove("hidden");
 }
 
 function showLogin(){
- loginBox.classList.remove("hidden");
- dashboard.classList.add("hidden");
- logoutBtn.classList.add("hidden");
+  $("login").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+  $("logout").classList.add("hidden");
 }
 
-document.getElementById("loginBtn").onclick=async()=>{
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const output=document.getElementById("loginMessage");
- output.textContent="Signing in...";
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){output.textContent=error.message;return;}
- await checkAdmin();
-};
+async function checkAdmin(){
+  const {data:{session},error}=await db.auth.getSession();
 
-logoutBtn.onclick=async()=>{
- await db.auth.signOut();
- showLogin();
- message("Logged out.");
-};
+  if(error||!session){
+    showLogin();
+    return;
+  }
 
-async function uploadFiles(inputId,bucket){
- const input=document.getElementById(inputId);
- const files=[...input.files];
- if(!files.length){message("Please select files first.");return;}
+  const {data:profile,error:profileError}=await db
+    .from("profiles")
+    .select("role")
+    .eq("id",session.user.id)
+    .single();
 
- for(const file of files){
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+safeName;
-  const {error}=await db.storage.from(bucket).upload(path,file);
-  if(error){message("Upload failed: "+error.message);return;}
- }
- input.value="";
- message("Upload completed successfully.");
- await loadMedia();
+  if(profileError||profile?.role!=="admin"){
+    await db.auth.signOut();
+    showLogin();
+    say("loginMessage","Admin authorization failed. Check profiles.role.");
+    return;
+  }
+
+  currentUser=session.user;
+  showDashboard();
+  say("welcome","Signed in: "+session.user.email);
+  await loadContent();
+  await loadMedia();
 }
+
+$("loginBtn").onclick=async()=>{
+  say("loginMessage","Signing in...");
+
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(!email||!password){
+    say("loginMessage","Enter email and password.");
+    return;
+  }
+
+  const {error}=await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    say("loginMessage",error.message);
+    return;
+  }
+
+  await checkAdmin();
+};
+
+$("logout").onclick=async()=>{
+  await db.auth.signOut();
+  currentUser=null;
+  showLogin();
+  say("loginMessage","Logged out successfully.");
+};
+
+document.querySelectorAll("[data-tab]").forEach(button=>{
+  button.onclick=()=>{
+    document.querySelectorAll("[data-tab]").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+
+    ["content","upload","manage"].forEach(id=>{
+      $(id).classList.toggle("hidden",id!==button.dataset.tab);
+    });
+  };
+});
+
+$("clearBtn").onclick=()=>{
+  $("editId").value="";
+  $("category").value="about";
+  $("language").value="en";
+  $("title").value="";
+  $("body").value="";
+  $("imageUrl").value="";
+  $("mediaUrl").value="";
+  say("formMessage","Form cleared.");
+};
+
+$("saveBtn").onclick=async()=>{
+  const id=$("editId").value;
+
+  const record={
+    category:$("category").value,
+    language:$("language").value,
+    title:$("title").value.trim(),
+    body:$("body").value.trim(),
+    image_url:$("imageUrl").value.trim(),
+    media_url:$("mediaUrl").value.trim(),
+    updated_at:new Date().toISOString()
+  };
+
+  if(!record.title){
+    say("formMessage","Please enter a title or name.");
+    return;
+  }
+
+  say("formMessage","Saving...");
+
+  let result;
+
+  if(id){
+    result=await db.from("website_content").update(record).eq("id",id);
+  }else{
+    result=await db.from("website_content").insert(record);
+  }
+
+  if(result.error){
+    say("formMessage","Error: "+result.error.message);
+    return;
+  }
+
+  say("formMessage","Information saved successfully.");
+  $("clearBtn").click();
+  await loadContent();
+};
+
+async function loadContent(){
+  const list=$("contentList");
+  list.textContent="Loading...";
+
+  let query=db.from("website_content")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if($("filter").value){
+    query=query.eq("category",$("filter").value);
+  }
+
+  const {data,error}=await query;
+
+  list.innerHTML="";
+
+  if(error){
+    list.textContent=error.message;
+    return;
+  }
+
+  if(!data.length){
+    list.textContent="No content available yet.";
+    return;
+  }
+
+  data.forEach(item=>{
+    const card=document.createElement("article");
+    card.className="item";
+
+    const title=document.createElement("h3");
+    title.textContent=item.title;
+    card.appendChild(title);
+
+    const meta=document.createElement("small");
+    meta.textContent=item.category+" | "+item.language;
+    card.appendChild(meta);
+
+    const body=document.createElement("p");
+    body.textContent=item.body||"";
+    card.appendChild(body);
+
+    if(item.image_url){
+      const img=document.createElement("img");
+      img.src=item.image_url;
+      img.alt=item.title;
+      card.appendChild(img);
+    }
+
+    const actions=document.createElement("div");
+    actions.className="row";
+
+    const edit=document.createElement("button");
+    edit.textContent="Edit";
+    edit.onclick=()=>{
+      $("editId").value=item.id;
+      $("category").value=item.category;
+      $("language").value=item.language;
+      $("title").value=item.title;
+      $("body").value=item.body||"";
+      $("imageUrl").value=item.image_url||"";
+      $("mediaUrl").value=item.media_url||"";
+      $("content").scrollIntoView({behavior:"smooth"});
+      say("formMessage","Editing: "+item.title);
+      document.querySelector('[data-tab="content"]').click();
+    };
+
+    const del=document.createElement("button");
+    del.textContent="Delete";
+    del.className="danger";
+    del.onclick=()=>deleteContent(item.id);
+
+    actions.append(edit,del);
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
+async function deleteContent(id){
+  if(!confirm("Delete this information permanently?"))return;
+
+  const {error}=await db.from("website_content").delete().eq("id",id);
+
+  if(error){
+    say("message",error.message);
+    return;
+  }
+
+  say("message","Content deleted.");
+  await loadContent();
+}
+
+$("filter").onchange=loadContent;
+$("refreshBtn").onclick=loadContent;
+
+$("uploadBtn").onclick=async()=>{
+  const files=[...$("files").files];
+  const bucket=$("uploadType").value;
+
+  if(!files.length){
+    say("uploadMessage","Select files first.");
+    return;
+  }
+
+  say("uploadMessage","Uploading...");
+
+  for(const file of files){
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+safeName;
+
+    const {error}=await db.storage.from(bucket).upload(path,file,{
+      upsert:false
+    });
+
+    if(error){
+      say("uploadMessage","Upload failed: "+error.message);
+      return;
+    }
+
+    const {data}=db.storage.from(bucket).getPublicUrl(path);
+
+    const category=bucket==="photos"?"gallery":
+      bucket==="videos"?"video":"recitation";
+
+    const title=$("uploadTitle").value.trim()||file.name;
+
+    const record={
+      category,
+      language:"en",
+      title,
+      body:"",
+      image_url:bucket==="photos"?data.publicUrl:"",
+      media_url:bucket==="photos"?"":data.publicUrl
+    };
+
+    const {error:dbError}=await db.from("website_content").insert(record);
+
+    if(dbError){
+      say("uploadMessage","File uploaded, but content record failed: "+dbError.message);
+      return;
+    }
+  }
+
+  $("files").value="";
+  $("uploadTitle").value="";
+  say("uploadMessage","All files uploaded and registered successfully.");
+  await loadMedia();
+  await loadContent();
+};
 
 async function loadMedia(){
- const list=document.getElementById("mediaList");
- list.textContent="Loading...";
- const buckets=["photos","videos","recitations"];
- list.innerHTML="";
+  const list=$("mediaList");
+  list.textContent="Loading media...";
+  list.innerHTML="";
 
- for(const bucket of buckets){
-  const {data,error}=await db.storage.from(bucket).list("",{
-   limit:100,sortBy:{column:"created_at",order:"desc"}
-  });
+  const buckets=["photos","videos","recitations"];
+
+  for(const bucket of buckets){
+    const {data,error}=await db.storage.from(bucket).list("",{
+      limit:100,
+      sortBy:{column:"created_at",order:"desc"}
+    });
+
+    if(error){
+      const p=document.createElement("p");
+      p.textContent=bucket+": "+error.message;
+      list.appendChild(p);
+      continue;
+    }
+
+    for(const file of data||[]){
+      if(file.name==="."||file.name==="..")continue;
+
+      const {data:url}=db.storage.from(bucket).getPublicUrl(file.name);
+
+      const card=document.createElement("div");
+      card.className="item";
+
+      const title=document.createElement("p");
+      title.textContent=file.name;
+      card.appendChild(title);
+
+      if(bucket==="photos"){
+        const img=document.createElement("img");
+        img.src=url.publicUrl;
+        img.alt=file.name;
+        card.appendChild(img);
+      }else{
+        const link=document.createElement("a");
+        link.href=url.publicUrl;
+        link.target="_blank";
+        link.rel="noopener";
+        link.textContent="Open media";
+        link.style.color="#d4b16a";
+        card.appendChild(link);
+      }
+
+      const info=document.createElement("small");
+      info.textContent="Bucket: "+bucket;
+      card.appendChild(info);
+
+      const del=document.createElement("button");
+      del.textContent="Delete";
+      del.className="danger";
+      del.style.display="block";
+      del.style.marginTop="10px";
+      del.onclick=()=>deleteMedia(bucket,file.name);
+
+      card.appendChild(del);
+      list.appendChild(card);
+    }
+  }
+}
+
+async function deleteMedia(bucket,path){
+  if(!confirm("Permanently delete this media file?"))return;
+
+  const {error}=await db.storage.from(bucket).remove([path]);
+
   if(error){
-   const p=document.createElement("p");
-   p.textContent=bucket+": "+error.message;
-   list.appendChild(p);
-   continue;
+    say("message",error.message);
+    return;
   }
-  for(const file of data){
-   if(file.name==="." || file.name==="..")continue;
-   const path=file.name;
-   const {data:urlData}=db.storage.from(bucket).getPublicUrl(path);
-   const card=document.createElement("div");
-   card.className="item";
-   const name=document.createElement("p");
-   name.textContent=file.name;
-   card.appendChild(name);
 
-   if(bucket==="photos"){
-    const img=document.createElement("img");
-    img.src=urlData.publicUrl;
-    img.alt=file.name;
-    card.appendChild(img);
-   }else{
-    const link=document.createElement("a");
-    link.href=urlData.publicUrl;
-    link.target="_blank";
-    link.rel="noopener";
-    link.textContent="Open media";
-    link.style.color="#d4b16a";
-    card.appendChild(link);
-   }
-
-   const label=document.createElement("small");
-   label.textContent="Bucket: "+bucket;
-   card.appendChild(label);
-
-   const del=document.createElement("button");
-   del.className="danger";
-   del.textContent="Delete";
-   del.style.marginTop="10px";
-   del.onclick=()=>deleteFile(bucket,path);
-   card.appendChild(del);
-   list.appendChild(card);
-  }
- }
+  say("message","Media deleted from storage.");
+  await loadMedia();
 }
 
-async function deleteFile(bucket,path){
- if(!confirm("Delete this file?"))return;
- const {error}=await db.storage.from(bucket).remove([path]);
- if(error){message(error.message);return;}
- message("File deleted.");
- loadMedia();
-}
+$("refreshMedia").onclick=loadMedia;
 
 checkAdmin();
 </script>
