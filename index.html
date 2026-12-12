@@ -5,157 +5,186 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07130d">
-<title>Markazul Towbaa | Official Website</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-
+<title>Markazul Towbaa | Islamic Education</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#07130d;--panel:#102319;--green:#174b2b;
+--bg:#07130d;--bg2:#0b1b11;--panel:#102319;
 --gold:#d4b16a;--gold2:#f0d99b;
---white:#f7f5ee;--muted:#bdc8bd;
---line:rgba(212,177,106,.23);
+--white:#f7f5ee;--muted:#adbdaf;
+--line:#d4b16a35;--green:#1c7040;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--white);font:15px/1.7 "DM Sans",sans-serif}
-a{color:inherit;text-decoration:none}
 button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
 .container{width:min(1160px,92%);margin:auto}
+.hidden{display:none!important}
 .gold-line{height:3px;background:linear-gradient(90deg,#176b36,var(--gold),#176b36)}
-header{position:sticky;top:0;z-index:20;background:#07130df5;border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:15px}
-.brand{display:flex;align-items:center;gap:10px}
+header{position:sticky;top:0;z-index:50;background:#050e08f5;border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px}
 .brand img{width:53px;height:53px;object-fit:contain;background:white;border-radius:5px}
-.brand b{display:block;color:var(--gold2);letter-spacing:2px;font-size:14px}
-.brand small{font-size:9px;color:var(--muted)}
-.links{display:flex;gap:15px;align-items:center}
-.links a{font-size:12px;color:#ddd}
+.brand b{color:var(--gold2);letter-spacing:2px;font-size:14px}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.navright{display:flex;align-items:center;gap:12px}
+.links{display:flex;gap:17px;align-items:center}
+.links a{font-size:12px;color:#dce5dc}
 .links a:hover{color:var(--gold2)}
-select,.field{background:#102319;color:white;border:1px solid var(--line);padding:10px;border-radius:8px}
-.menu{display:none;background:none;color:var(--gold2);border:0;font-size:24px}
-.hero{padding:75px 0;background:radial-gradient(ellipse at 80% 40%,#235e3140,transparent 50%)}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
-.hero-logo img{width:100%;max-width:330px;background:white;border-radius:8px}
-.eyebrow,.kicker{color:var(--gold2);letter-spacing:2px;font-size:12px}
-h1,h2,h3{font-family:"Playfair Display",serif}
-h1{font-size:clamp(40px,6vw,68px);line-height:1.15}
+select,.menu{background:#112319;color:var(--gold2);border:1px solid var(--line);padding:9px;border-radius:9px}
+.menu{display:none}
+.hero{padding:85px 0;background:radial-gradient(ellipse at 80% 40%,#245c333c,transparent 50%),linear-gradient(130deg,#07130d,#0b2114)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
+.eyebrow,.tag{display:inline-block;padding:8px 15px;border:1px solid var(--line);border-radius:40px;color:var(--gold2);font-size:11px;letter-spacing:2px}
+h1,h2,h3{margin-top:0}
+h1{font:800 clamp(40px,6vw,68px)/1.12 "Playfair Display";margin:22px 0}
 h1 em{color:var(--gold2);font-style:normal}
-h2{font-size:clamp(29px,4vw,43px);line-height:1.2}
-p{color:var(--muted)}
-.btn{display:inline-block;border:1px solid var(--line);border-radius:9px;padding:11px 19px;margin:5px;cursor:pointer}
-.primary{background:var(--gold);color:#132016;font-weight:bold}
+h2{font:700 clamp(29px,4vw,43px)/1.2 "Playfair Display"}
+h3{font:700 21px "Playfair Display"}
+.hero p{color:#c4d0c5;font-size:17px;max-width:600px}
+.hero-logo{text-align:center}
+.hero-logo img{width:min(100%,330px);max-height:340px;object-fit:contain;background:white;border-radius:8px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:9px;font-weight:700;border:1px solid var(--line)}
+.primary{background:var(--gold);color:#102015}
 .outline{color:var(--gold2)}
-section{padding:65px 0}
-.dark{background:#0a1a10}
+button.primary:hover,.primary:hover{background:var(--gold2)}
 .stats{background:#0a1a10;border-block:1px solid var(--line)}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-.stat{text-align:center;padding:18px;border-right:1px solid var(--line)}
-.stat strong{display:block;color:var(--gold2);font-size:23px}
-.stat span{font-size:12px;color:var(--muted)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.panel,.card,.leader,.news-card,.media-card{
+.stat{text-align:center;padding:20px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;color:var(--gold2);font:700 25px "Playfair Display"}
+.stat span{color:var(--muted);font-size:12px}
+section{padding:75px 0}
+.dark-section{background:#0a1910}
+.section-head{max-width:730px;margin-bottom:32px}
+.kicker{font-size:11px;color:var(--gold);letter-spacing:3px;font-weight:bold}
+.section-head h2{margin:12px 0}
+.muted,.section-head p{color:var(--muted)}
+.split,.masjid-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.panel,.card,.leader,.contact-box,.media-card,.news-card{
 background:linear-gradient(145deg,#11271a,#0c1b12);
-border:1px solid var(--line);border-radius:15px;padding:23px
+border:1px solid var(--line);border-radius:16px;padding:23px
 }
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card h3,.panel h3{color:var(--gold2)}
-.icon{font-size:27px;color:var(--gold2)}
-.leaders{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.leader p{color:var(--gold)}
-.avatar{font-size:28px;color:var(--gold2)}
-.masjid-visual,.placeholder{
-min-height:160px;border:1px dashed var(--gold);
-border-radius:14px;display:grid;place-items:center;text-align:center;
-background:#102319;padding:20px;color:var(--gold2)
-}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.media-grid,.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.media-item img,.media-item video{width:100%;max-height:300px;object-fit:contain;border-radius:10px}
-.media-item audio{width:100%}
-.contact{background:#0a1a10}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.contact-box{padding:20px;border:1px solid var(--line);border-radius:12px}
-.contact-row{padding:12px 0;border-bottom:1px solid #ffffff15}
-.contact-row strong{display:block;color:var(--gold2);font-size:12px}
-.map{width:100%;height:260px;border:0;border-radius:12px}
-.developer,footer{padding:25px 0;background:#030805;border-top:1px solid var(--line)}
+.panel h3{color:var(--gold2)}
+.checks{padding-left:20px;color:var(--muted)}
+.checks li{padding:7px}
+.cards,.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{min-height:170px}
+.card h3{color:var(--gold2)}
+.card p,.news-card p,.media-card p,.leader p{color:var(--muted);font-size:14px}
+.icon{font-size:27px;color:var(--gold2);margin-bottom:10px}
+.leaders{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.leader img{width:100%;height:230px;object-fit:cover;border-radius:10px;margin-bottom:14px}
+.leader .avatar{height:100px;width:100px;border-radius:50%;display:grid;place-items:center;background:#d4b16a22;color:var(--gold2);font-size:35px;margin-bottom:15px}
+.leader h3{margin-bottom:5px}
+.masjid-visual{min-height:240px;border:1px dashed var(--gold);border-radius:15px;display:grid;place-items:center;text-align:center;color:var(--gold2);font-size:45px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.gallery-item{background:#102319;border:1px solid var(--line);padding:10px;border-radius:13px}
+.gallery-item p{color:var(--gold2)}
+.media-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.media-card audio,.media-card video{width:100%;margin-top:12px}
+.news-card small{color:var(--gold)}
+.contact{background:#0a1910}
+.contact-row{padding:12px 0;border-bottom:1px solid #ffffff12}
+.contact-row strong{display:block;color:var(--gold2);font-size:11px}
+.map-frame{width:100%;height:270px;border:0;border-radius:14px}
+.developer{padding:28px 0;background:#050d08;border-top:1px solid var(--line)}
 .dev{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.dev-name{color:var(--gold2);font-size:20px;font-weight:bold}
-.dev-label{font-size:10px;letter-spacing:2px;color:#98a598}
-.dev a{color:var(--gold2)}
-.top{position:fixed;bottom:15px;right:15px;background:var(--gold);border:0;border-radius:50%;width:42px;height:42px;cursor:pointer}
-[dir=rtl] body{font-family:"Noto Sans Arabic",sans-serif}
+.dev-name{color:var(--gold2);font-weight:bold;font-size:20px;letter-spacing:3px}
+footer{padding:22px 0;background:#030805;color:#98a598;font-size:12px}
+.top{position:fixed;right:17px;bottom:17px;border:0;border-radius:50%;width:43px;height:43px;background:var(--gold);z-index:30}
+#adminLink{color:var(--gold2);font-size:12px}
+[dir=rtl] body{font-family:"Noto Sans Arabic","DM Sans",sans-serif}
 [dir=rtl] .hero-grid{direction:rtl}
-[dir=rtl] .nav{direction:rtl}
-[dir=rtl] .contact-grid{direction:rtl}
-[dir=rtl] .cards{direction:rtl}
+[dir=rtl] .checks{padding-right:20px;padding-left:0}
 
 /* ADMIN */
-.admin-open{position:fixed;bottom:70px;right:15px;z-index:40;background:#174b2b;color:white;border:1px solid var(--gold);border-radius:30px;padding:11px 17px;cursor:pointer}
-.admin-overlay{position:fixed;inset:0;background:#000d;z-index:100;display:none;overflow:auto;padding:20px}
-.admin-box{max-width:1000px;margin:20px auto;background:#0b1b11;border:1px solid var(--gold);border-radius:15px;padding:22px}
-.admin-box h2,.admin-box h3{color:var(--gold2)}
-.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.admin-tabs button{background:#173322;color:white;border:1px solid var(--line);padding:9px 13px;border-radius:8px}
-.admin-content{padding:15px;background:#102319;border-radius:10px}
-.admin-content input,.admin-content textarea,.admin-content select{
-width:100%;margin:7px 0 14px;background:#07130d;color:white;
-border:1px solid var(--line);padding:11px;border-radius:8px
-}
-.admin-content textarea{min-height:90px}
-.admin-content label{color:var(--gold2);font-size:13px}
-.admin-btn{background:var(--gold);color:#07130d;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:bold}
-.danger{background:#8d2929;color:white}
-.item{border:1px solid var(--line);padding:12px;margin:9px 0;border-radius:9px}
-.hidden{display:none!important}
-.login{max-width:400px;margin:80px auto;background:#102319;padding:25px;border:1px solid var(--gold);border-radius:15px}
-.login input{display:block;width:100%;padding:12px;margin:12px 0;background:#07130d;color:white;border:1px solid var(--line);border-radius:8px}
-@media(max-width:800px){
-.links{display:none;position:absolute;top:75px;left:0;right:0;background:#07130d;padding:15px;flex-direction:column;align-items:stretch}
+.admin-page{min-height:100vh;background:#061009}
+.admin-header{background:#030805;padding:15px 4%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}
+.admin-header h2{font-size:17px;color:var(--gold2);margin:0}
+.admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 70px)}
+.sidebar{background:#09170e;border-right:1px solid var(--line);padding:20px 13px}
+.sidebar button{width:100%;text-align:left;margin:4px 0;background:transparent;color:#dce5dc;border:1px solid transparent;padding:13px;border-radius:8px}
+.sidebar button.active,.sidebar button:hover{background:#183522;color:var(--gold2);border-color:var(--line)}
+.admin-content{padding:25px;max-width:1200px;width:100%}
+.admin-panel{background:#102319;border:1px solid var(--line);padding:22px;border-radius:14px;margin-bottom:20px}
+.admin-panel h3{color:var(--gold2)}
+.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.admin-input{width:100%;padding:12px;margin:6px 0 13px;background:#07130d;color:white;border:1px solid #526454;border-radius:8px}
+textarea.admin-input{min-height:100px;resize:vertical}
+.admin-button{padding:11px 16px;border:0;border-radius:8px;background:var(--gold);color:#102015;font-weight:bold;margin:4px}
+.secondary{background:#28432f;color:white}
+.danger{background:#a53d3d;color:white}
+.admin-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}
+.admin-item{background:#07130d;padding:13px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+.admin-item img{width:100%;height:140px;object-fit:cover;border-radius:7px}
+.status{padding:12px;color:var(--gold2);min-height:35px}
+.login-wrap{width:min(430px,92%);margin:80px auto}
+.login-wrap .admin-panel{padding:30px}
+.login-wrap h2{color:var(--gold2)}
+.admin-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+@media(max-width:850px){
+.links{display:none;position:absolute;top:75px;left:0;right:0;background:#07130d;padding:20px;flex-direction:column}
 .links.open{display:flex}
 .menu{display:block}
-.hero-grid,.split,.contact-grid{grid-template-columns:1fr}
-.hero-logo img{width:140px}
-.cards,.news-grid{grid-template-columns:1fr 1fr}
-.gallery{grid-template-columns:1fr 1fr}
+.hero-grid{grid-template-columns:1fr}
+.hero-logo{text-align:left}
+.hero-logo img{width:150px;height:150px}
+.cards,.news-grid{grid-template-columns:repeat(2,1fr)}
+.leaders,.gallery{grid-template-columns:repeat(2,1fr)}
+.admin-layout{grid-template-columns:1fr}
+.sidebar{display:flex;overflow-x:auto;gap:5px;padding:8px}
+.sidebar button{min-width:125px;font-size:12px}
+.admin-content{padding:13px}
 }
-@media(max-width:520px){
-.cards,.leaders,.news-grid,.media-grid{grid-template-columns:1fr}
-.stats-grid{font-size:12px}
-.stat{padding:12px 5px}
-.admin-box{padding:12px}
+@media(max-width:550px){
+.container{width:92%}
+.brand b{font-size:11px}
+.brand img{width:45px;height:45px}
+.hero{padding:55px 0}
+.hero p{font-size:15px}
+.stats-grid{grid-template-columns:repeat(3,1fr)}
+.stat{padding:13px 4px}
+.stat strong{font-size:18px}
+section{padding:55px 0}
+.split,.masjid-grid,.contact-grid{grid-template-columns:1fr}
+.cards,.news-grid,.leaders,.gallery,.media-grid{grid-template-columns:1fr}
+.admin-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
+<div id="publicSite">
 <div class="gold-line"></div>
-
 <header>
 <div class="container nav">
 <a href="#home" class="brand">
-<img src="logo.png" alt="Markazul Towbaa Logo">
+<img id="siteLogo" src="logo.png" alt="Markazul Towbaa">
 <span><b>MARKAZUL TOWBAA</b><small>QUR'AN & ISLAMIC EDUCATION</small></span>
 </a>
-
+<div class="navright">
 <nav class="links" id="links">
-<a href="#home" data-t="home">Home</a>
-<a href="#about" data-t="about">About</a>
-<a href="#programs" data-t="programs">Programs</a>
-<a href="#leadership" data-t="leadership">Leadership</a>
-<a href="#masjid" data-t="masjid">Masjid</a>
-<a href="#gallery" data-t="gallery">Gallery</a>
-<a href="#media" data-t="media">Media</a>
-<a href="#news" data-t="news">News</a>
-<a href="#contact" data-t="contact">Contact</a>
+<a href="#home" data-i="home">Home</a>
+<a href="#about" data-i="about">About</a>
+<a href="#programs" data-i="programs">Programs</a>
+<a href="#leadership" data-i="leadership">Leadership</a>
+<a href="#masjid" data-i="masjid">Masjid</a>
+<a href="#gallery" data-i="gallery">Gallery</a>
+<a href="#media" data-i="media">Media</a>
+<a href="#news" data-i="news">News</a>
+<a href="#contact" data-i="contact">Contact</a>
 </nav>
-
-<div>
-<select id="lang" aria-label="Language">
+<select id="lang">
 <option value="en">English</option>
-<option value="om">Afaan Oromoo</option>
-<option value="ar">العربية</option>
+<option value="om">Afaan Oromo</option>
 <option value="am">አማርኛ</option>
+<option value="ar">العربية</option>
 </select>
 <button class="menu" id="menu">☰</button>
 </div>
@@ -166,97 +195,102 @@ border:1px solid var(--line);padding:11px;border-radius:8px
 <section class="hero" id="home">
 <div class="container hero-grid">
 <div>
-<div class="eyebrow" data-t="eyebrow">Islamic Education & Qur'an Centre</div>
-<h1 data-t="heroTitle">Nurturing <em>Knowledge, Faith</em> & Good Character</h1>
-<p data-t="heroText">A place dedicated to Qur'an memorization, Islamic knowledge and serving the community.</p>
-<a class="btn primary" href="#about" data-t="discover">Discover Our Centre</a>
-<a class="btn outline" href="#programs" data-t="ourPrograms">Our Programs</a>
+<div class="eyebrow" data-i="eyebrow">Islamic Education & Qur'an Centre</div>
+<h1 data-i="heroTitle">Nurturing <em>Knowledge, Faith</em> & Good Character</h1>
+<p data-i="heroText">A place dedicated to Qur'an memorization, Islamic knowledge, moral development and serving the community.</p>
+<div class="actions">
+<a class="btn primary" href="#about" data-i="discover">Discover Our Centre →</a>
+<a class="btn outline" href="#programs" data-i="ourPrograms">Our Programs</a>
 </div>
-<div class="hero-logo"><img src="logo.png" alt="Original Markazul Towbaa Logo"></div>
+</div>
+<div class="hero-logo"><img src="logo.png" alt="Original logo"></div>
 </div>
 </section>
 
 <div class="stats">
 <div class="container stats-grid">
-<div class="stat"><strong>2008 E.C.</strong><span data-t="founded">Year Established</span></div>
-<div class="stat"><strong>100+</strong><span data-t="students">Students</span></div>
-<div class="stat"><strong>Chiro</strong><span data-t="location">East Oromia, Ethiopia</span></div>
+<div class="stat"><strong>2008 E.C.</strong><span data-i="founded">Year Established</span></div>
+<div class="stat"><strong>100+</strong><span data-i="students">Students</span></div>
+<div class="stat"><strong>Chiro</strong><span data-i="location">East Oromia, Ethiopia</span></div>
 </div>
 </div>
 
 <section id="about">
 <div class="container split">
-<div>
-<div class="kicker" data-t="who">WHO WE ARE</div>
-<h2 data-t="aboutTitle">Rooted in the Qur'an. Guided by knowledge.</h2>
-<p data-t="aboutText">Markazul Towbaa is an Islamic educational institution in Chiro, dedicated to Qur'an memorization and Islamic learning.</p>
-<p data-t="aboutText2">We aim to help learners build a strong relationship with the Qur'an and beneficial knowledge.</p>
+<div class="section-head">
+<div class="kicker" data-i="who">WHO WE ARE</div>
+<h2 data-i="aboutTitle">Rooted in the Qur'an. Guided by knowledge.</h2>
+<p data-i="aboutText">Al-Tawbah Center for Memorizing and Teaching the Holy Quran with the Ten Qir'at in Chiro City.</p>
+<p class="muted" data-i="aboutText2">A community-based Qur'anic educational institution.</p>
 </div>
 <div class="panel">
-<h3 data-t="mission">Our Mission</h3>
-<p data-t="missionText">To provide a welcoming environment for Qur'anic learning and Islamic education.</p>
-<ul>
-<li data-t="m1">Qur'an memorization and recitation</li>
-<li data-t="m2">Islamic knowledge and learning</li>
-<li data-t="m3">Good character and responsibility</li>
-<li data-t="m4">Community contribution</li>
+<h3 data-i="mission">Our Mission</h3>
+<p data-i="missionText">To provide a welcoming environment for Qur'anic learning, Islamic education, moral development and community service.</p>
+<ul class="checks">
+<li data-i="m1">Qur'an memorization and recitation</li>
+<li data-i="m2">Islamic knowledge and learning</li>
+<li data-i="m3">Good character and responsibility</li>
+<li data-i="m4">Positive community contribution</li>
 </ul>
 </div>
 </div>
 </section>
 
-<section class="dark" id="programs">
+<section class="dark-section" id="programs">
 <div class="container">
-<div class="kicker" data-t="learning">LEARNING AT THE CENTRE</div>
-<h2 data-t="programTitle">Educational Programs</h2>
-<p data-t="programIntro">Learning pathways focused on the Qur'an and Islamic knowledge.</p>
-<div class="cards" id="programList"></div>
+<div class="section-head">
+<div class="kicker" data-i="learning">LEARNING AT THE CENTRE</div>
+<h2 data-i="programTitle">Educational Programs</h2>
+<p data-i="programIntro">Our educational levels and learning pathways.</p>
+</div>
+<div class="cards" id="programList">
+<article class="card"><h3>Qur'an Reading Program</h3><p>Arabic letters, Qa'idah and basic Qur'an reading.</p></article>
+<article class="card"><h3>Jiilul-Qur'an Academy</h3><p>Talqeen, Tajweed, Fiqh, Seerah and Aqeedah.</p></article>
+<article class="card"><h3>Hifz – Riwayat Hafs</h3><p>Qur'an memorization with Tajweed and Islamic studies.</p></article>
+<article class="card"><h3>Al-Qira'at Al-Asharah</h3><p>Advanced study of the ten canonical Qira'at.</p></article>
+</div>
 </div>
 </section>
 
 <section id="leadership">
 <div class="container">
-<div class="kicker" data-t="guidance">GUIDANCE & SERVICE</div>
-<h2 data-t="leadTitle">Institutional Leadership</h2>
-<div class="leaders">
-<div class="leader"><div class="avatar">✦</div><h3 id="founderName">Sheikh Sultan Siraj Usman</h3><p data-t="founder">Founder</p></div>
-<div class="leader"><div class="avatar">✦</div><h3 id="directorName">Muslim Sheikh Hassen</h3><p data-t="director">Director</p></div>
+<div class="section-head">
+<div class="kicker" data-i="guidance">GUIDANCE & SERVICE</div>
+<h2 data-i="leadTitle">Institutional Leadership</h2>
+<p data-i="leadIntro">Meet our founder, director and teachers.</p>
+</div>
+<div class="leaders" id="peopleList">
+<article class="leader"><div class="avatar">S</div><h3>Sheikh Sultan Siraj Osman</h3><p>Founder</p></article>
+<article class="leader"><div class="avatar">M</div><h3>Ust. Muslim Sheikh Hassen</h3><p>Director</p></article>
 </div>
 </div>
 </section>
 
-<section class="dark" id="masjid">
-<div class="container split">
-<div>
-<div class="kicker" data-t="worship">PLACE OF WORSHIP</div>
-<h2 data-t="masjidTitle">Masjid Towbaa</h2>
-<p data-t="masjidText">Masjid Towbaa is part of the institution's spiritual and community life.</p>
-</div>
-<div class="masjid-visual">☾<br>MASJID TOWBAA</div>
+<section class="dark-section" id="masjid">
+<div class="container masjid-grid">
+<div><div class="kicker">PLACE OF WORSHIP</div><h2>Masjid Towbaa</h2><p class="muted">Masjid Towbaa is part of the institution's spiritual and community life.</p></div>
+<div class="masjid-visual">☾<div>MASJID TOWBAA</div></div>
 </div>
 </section>
 
 <section id="gallery">
 <div class="container">
-<div class="kicker" data-t="moments">MOMENTS & MEDIA</div>
-<h2 data-t="galleryTitle">Photo Gallery</h2>
-<p data-t="galleryIntro">Official photographs of the institution.</p>
+<div class="section-head"><div class="kicker">MOMENTS & MEDIA</div><h2 data-i="galleryTitle">Photo Gallery</h2></div>
 <div class="gallery" id="galleryList"></div>
 </div>
 </section>
 
-<section class="dark" id="media">
+<section class="dark-section" id="media">
 <div class="container">
-<div class="kicker" data-t="audioVideo">AUDIO & VIDEO</div>
-<h2 data-t="mediaTitle">Qur'an Recitations & Educational Videos</h2>
-<div class="media-grid" id="mediaList"></div>
+<div class="section-head"><div class="kicker">AUDIO & VIDEO</div><h2>Qur'an Recitations & Videos</h2></div>
+<div class="media-grid" id="recitationList"></div>
+<div class="media-grid" id="videoList"></div>
 </div>
 </section>
 
 <section id="news">
 <div class="container">
-<div class="kicker" data-t="updates">LATEST UPDATES</div>
-<h2 data-t="newsTitle">News & Announcements</h2>
+<div class="section-head"><div class="kicker">LATEST UPDATES</div><h2 data-i="newsTitle">News & Announcements</h2></div>
 <div class="news-grid" id="newsList"></div>
 </div>
 </section>
@@ -264,19 +298,19 @@ border:1px solid var(--line);padding:11px;border-radius:8px
 <section class="contact" id="contact">
 <div class="container contact-grid">
 <div>
-<div class="kicker" data-t="reach">GET IN TOUCH</div>
-<h2 data-t="contactTitle">Contact Markazul Towbaa</h2>
-<p data-t="contactText">For visits and enquiries, please contact the institution.</p>
+<div class="kicker">GET IN TOUCH</div>
+<h2 data-i="contactTitle">Contact Markazul Towbaa</h2>
+<p class="muted">Chiro City, East Oromia, Ethiopia.</p>
 <div class="contact-box">
-<div class="contact-row"><strong data-t="address">Location</strong><span id="siteLocation">Chiro, East Oromia, Ethiopia</span></div>
-<div class="contact-row"><strong data-t="yearLabel">Established</strong>2008 E.C. / 2015–2016 G.C.</div>
-<div class="contact-row"><strong>Phone / WhatsApp</strong><span data-t="pending">Official details to be added</span></div>
-<div class="contact-row"><strong>Email</strong><span data-t="pending">Official details to be added</span></div>
+<div class="contact-row"><strong>Official Name</strong>Al-Tawbah Center for Memorizing and Teaching the Holy Quran with the Ten Qir'at in Chiro City</div>
+<div class="contact-row"><strong>Founder</strong>Sheikh Sultan Siraj Osman</div>
+<div class="contact-row"><strong>Director</strong>Ust. Muslim Sheikh Hassen</div>
+<div class="contact-row"><strong>Established</strong>2008 E.C. (activities began in 2002 E.C.)</div>
+<div class="contact-row"><strong>Institution Type</strong>Community-based Qur'anic educational institution</div>
 </div>
 </div>
-<div>
-<h3 data-t="findUs">Find Us in Chiro</h3>
-<iframe class="map" title="Map of Chiro" loading="lazy" src="https://www.google.com/maps?q=Chiro,+Ethiopia&output=embed"></iframe>
+<div><h3>Find Us in Chiro</h3>
+<iframe class="map-frame" title="Chiro Ethiopia" loading="lazy" src="https://www.google.com/maps?q=Chiro,+Ethiopia&output=embed"></iframe>
 </div>
 </div>
 </section>
@@ -284,430 +318,694 @@ border:1px solid var(--line);padding:11px;border-radius:8px
 
 <div class="developer">
 <div class="container dev">
+<div><div class="dev-name">IMRAN TECH</div><div class="muted">Fileber Abdulhamid · Software & AI Developer & Founder</div></div>
+<div><small class="muted">DESIGNED & DEVELOPED BY</small><br><a href="https://imran-tech-portfolio-tech1.vercel.app/" target="_blank">Imran Tech ↗</a></div>
+</div>
+</div>
+<footer><div class="container">© <span id="year"></span> Markazul Towbaa. All rights reserved.</div></footer>
+<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="adminPage" class="admin-page hidden">
+<div class="admin-header">
+<h2>☾ MARKAZUL TOWBAA · ADMIN</h2>
 <div>
-<div class="dev-label">WEBSITE DEVELOPMENT</div>
-<div class="dev-name">IMRAN TECH</div>
-<div>Fileber Abdulhamid</div>
-<div>Software & AI Developer & Founder</div>
-</div>
-<div>
-<div class="dev-label">DESIGNED & DEVELOPED BY</div>
-<a href="https://imran-tech-portfolio-tech1.vercel.app/" target="_blank">Imran Tech ↗</a>
-<div>mustafalislam222@gmail.com</div>
-</div>
+<button class="admin-button secondary" onclick="backToWebsite()">Website</button>
+<button id="logoutBtn" class="admin-button danger hidden">Logout</button>
 </div>
 </div>
 
-<footer><div class="container">
-© <span id="year"></span> Markazul Towbaa. <span data-t="rights">All rights reserved.</span>
-</div></footer>
-
-<button class="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
-<button class="admin-open" onclick="openAdmin()">Admin</button>
-
-<!-- ADMIN DASHBOARD -->
-<div class="admin-overlay" id="adminOverlay">
-<div class="admin-box">
-
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-<h2>MARKAZUL TOWBAA ADMIN</h2>
-<button class="admin-btn danger" onclick="closeAdmin()">Close ✕</button>
-</div>
-
-<div id="loginArea" class="login">
+<div id="loginScreen" class="login-wrap">
+<div class="admin-panel">
 <h2>Administrator Login</h2>
-<p>Demo administration access</p>
-<form id="loginForm">
-<input id="username" placeholder="Username" required>
-<input id="password" type="password" placeholder="Password" required>
-<button class="admin-btn" type="submit">Login</button>
+<p class="muted">Sign in using your authorized Supabase administrator account.</p>
+<label>Email address</label>
+<input class="admin-input" id="loginEmail" type="email" placeholder="Admin email">
+<label>Password</label>
+<input class="admin-input" id="loginPassword" type="password" placeholder="Password">
+<button class="admin-button" id="loginBtn">Sign In</button>
+<div id="loginMessage" class="status"></div>
+</div>
+</div>
+
+<div id="dashboard" class="admin-layout hidden">
+<aside class="sidebar">
+<button class="active" data-tab="overview">◈ Overview</button>
+<button data-tab="people">♙ People</button>
+<button data-tab="programs">▤ Programs</button>
+<button data-tab="gallery_items">▧ Photo Gallery</button>
+<button data-tab="videos">▶ Videos</button>
+<button data-tab="recitations">♫ Recitations</button>
+<button data-tab="news">▣ News</button>
+<button data-tab="settings">⚙ Site Settings</button>
+</aside>
+
+<div class="admin-content">
+<div id="overviewTab" class="admin-tab">
+<div class="admin-title"><h2>Dashboard Overview</h2><span class="tag">ADMINISTRATOR</span></div>
+<div class="admin-panel">
+<h3>Welcome to Markazul Towbaa</h3>
+<p class="muted">Your central management system. All content changes are saved to Supabase.</p>
+<div id="adminEmail" class="status"></div>
+</div>
+<div class="admin-grid">
+<div class="admin-panel"><h3>People</h3><strong id="countPeople">—</strong></div>
+<div class="admin-panel"><h3>Programs</h3><strong id="countPrograms">—</strong></div>
+<div class="admin-panel"><h3>Gallery</h3><strong id="countGallery">—</strong></div>
+<div class="admin-panel"><h3>News</h3><strong id="countNews">—</strong></div>
+</div>
+</div>
+
+<div id="managerTab" class="admin-tab hidden">
+<div class="admin-title"><h2 id="managerTitle">Content Manager</h2><span class="tag">CONTENT MANAGEMENT</span></div>
+<div class="admin-panel">
+<h3 id="formTitle">Add New Content</h3>
+<form id="contentForm">
+<div id="formFields" class="admin-grid"></div>
+<div style="margin-top:12px">
+<button class="admin-button" type="submit">Save Content</button>
+<button class="admin-button secondary" type="button" id="cancelEdit">Clear Form</button>
+</div>
+<input type="hidden" id="editId">
 </form>
-<p id="loginError" style="color:#ff7777"></p>
+<div id="formMessage" class="status"></div>
+</div>
+<div class="admin-panel">
+<div class="admin-title"><h3>Existing Content</h3><button class="admin-button secondary" id="refreshBtn">Refresh</button></div>
+<div id="contentList" class="admin-list"></div>
+</div>
 </div>
 
-<div id="dashboard" class="hidden">
-<h3>Welcome, Administrator</h3>
-<p>Manage the website content below. Changes are saved in this browser.</p>
-
-<div class="admin-tabs">
-<button onclick="showTab('overview')">Overview</button>
-<button onclick="showTab('content')">Website Info</button>
-<button onclick="showTab('programs')">Programs</button>
-<button onclick="showTab('media')">Media Upload</button>
-<button onclick="showTab('news')">News</button>
+<div id="settingsTab" class="admin-tab hidden">
+<h2>Website Settings</h2>
+<div class="admin-panel">
+<h3>Institution Information</h3>
+<form id="settingsForm">
+<label>Institution name (English)</label>
+<input class="admin-input" id="settingName" placeholder="Al-Tawbah Center...">
+<label>Institution name (Afaan Oromo)</label>
+<input class="admin-input" id="settingNameOm" placeholder="At-Tawbaa...">
+<label>Institution name (Arabic)</label>
+<input class="admin-input" id="settingNameAr" dir="rtl">
+<label>Address</label>
+<input class="admin-input" id="settingAddress" value="Chiro City, East Oromia, Ethiopia">
+<label>Phone</label>
+<input class="admin-input" id="settingPhone">
+<label>Email</label>
+<input class="admin-input" id="settingEmail" type="email">
+<label>Upload original logo</label>
+<input class="admin-input" id="settingLogo" type="file" accept="image/*">
+<button class="admin-button">Save Settings</button>
+</form>
+<div id="settingsMessage" class="status"></div>
 </div>
-
-<div id="adminContent" class="admin-content"></div>
-<button class="admin-btn danger" onclick="logout()">Logout</button>
 </div>
-
+</div>
 </div>
 </div>
 
 <script>
-/* FOUR LANGUAGE TRANSLATIONS */
+/* SUPABASE CONFIGURATION */
+const SUPABASE_URL="https://sutmpvzmpgjahympccqj.supabase.co";
+const SUPABASE_KEY="sb_publishable_gJvMxt7I7EGARThjgpVhsw__hEIAMsj";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+/* TRANSLATIONS */
 const translations={
 en:{
-home:"Home",about:"About",programs:"Programs",leadership:"Leadership",masjid:"Masjid",gallery:"Gallery",media:"Media",news:"News",contact:"Contact",
+home:"Home",about:"About",programs:"Programs",leadership:"Leadership",
+masjid:"Masjid",gallery:"Gallery",media:"Media",news:"News",contact:"Contact",
 eyebrow:"Islamic Education & Qur'an Centre",
 heroTitle:'Nurturing <em>Knowledge, Faith</em> & Good Character',
 heroText:"A place dedicated to Qur'an memorization, Islamic knowledge and serving the community.",
-discover:"Discover Our Centre",ourPrograms:"Our Programs",founded:"Year Established",students:"Students",location:"East Oromia, Ethiopia",
+discover:"Discover Our Centre →",ourPrograms:"Our Programs",
+founded:"Year Established",students:"Students",location:"East Oromia, Ethiopia",
 who:"WHO WE ARE",aboutTitle:"Rooted in the Qur'an. Guided by knowledge.",
-aboutText:"Markazul Towbaa is an Islamic educational institution in Chiro, dedicated to Qur'an memorization and Islamic learning.",
-aboutText2:"We aim to help learners build a strong relationship with the Qur'an and beneficial knowledge.",
-mission:"Our Mission",missionText:"To provide a welcoming environment for Qur'anic learning and Islamic education.",
-m1:"Qur'an memorization and recitation",m2:"Islamic knowledge and learning",m3:"Good character and responsibility",m4:"Community contribution",
-learning:"LEARNING AT THE CENTRE",programTitle:"Educational Programs",programIntro:"Learning pathways focused on the Qur'an and Islamic knowledge.",
-guidance:"GUIDANCE & SERVICE",leadTitle:"Institutional Leadership",founder:"Founder",director:"Director",
-worship:"PLACE OF WORSHIP",masjidTitle:"Masjid Towbaa",masjidText:"Masjid Towbaa is part of the institution's spiritual and community life.",
-moments:"MOMENTS & MEDIA",galleryTitle:"Photo Gallery",galleryIntro:"Official photographs of the institution.",
-audioVideo:"AUDIO & VIDEO",mediaTitle:"Qur'an Recitations & Educational Videos",
-updates:"LATEST UPDATES",newsTitle:"News & Announcements",reach:"GET IN TOUCH",
-contactTitle:"Contact Markazul Towbaa",contactText:"For visits and enquiries, please contact the institution.",
-address:"Location",yearLabel:"Established",pending:"Official details to be added",findUs:"Find Us in Chiro",rights:"All rights reserved."
+aboutText:"Al-Tawbah Center for Memorizing and Teaching the Holy Quran with the Ten Qir'at in Chiro City.",
+aboutText2:"A community-based Qur'anic educational institution.",
+mission:"Our Mission",missionText:"To provide a welcoming environment for Qur'anic learning, Islamic education and community service.",
+m1:"Qur'an memorization and recitation",m2:"Islamic knowledge and learning",
+m3:"Good character and responsibility",m4:"Positive community contribution",
+learning:"LEARNING AT THE CENTRE",programTitle:"Educational Programs",
+programIntro:"Our educational levels and learning pathways.",
+guidance:"GUIDANCE & SERVICE",leadTitle:"Institutional Leadership",
+leadIntro:"Meet our founder, director and teachers.",
+galleryTitle:"Photo Gallery",newsTitle:"News & Announcements",
+contactTitle:"Contact Markazul Towbaa"
 },
 om:{
-home:"Jalqaba",about:"Waa'ee Keenya",programs:"Sagantaalee",leadership:"Hoggansa",masjid:"Masjiida",gallery:"Suuraa",media:"Miidiyaa",news:"Oduu",contact:"Nu Quunnamaa",
+home:"Jalqaba",about:"Waa'ee Keenya",programs:"Sagantaalee",
+leadership:"Hoggansa",masjid:"Masjiida",gallery:"Suuraalee",
+media:"Miidiyaa",news:"Oduu",contact:"Nu Quunnamaa",
 eyebrow:"Giddugala Barnoota Islaamaa fi Qur'aanaa",
 heroTitle:'Beekumsa, Iimaanaa fi <em>Aadaa Gaarii</em> Gabbisuu',
 heroText:"Giddugala Qur'aana hifzii, beekumsa Islaamaa fi tajaajila hawaasaaf of kenne.",
-discover:"Giddugala Keenya Beekaa",ourPrograms:"Sagantaalee Keenya",founded:"Bara Hundeeffamaa",students:"Barattoota",location:"Bahaa Oromiyaa, Itoophiyaa",
-who:"NUTI EENYU",aboutTitle:"Qur'aanaan hundeeffamne; beekumsaan qajeelfamne.",
-aboutText:"Markazul Towbaa dhaabbata barnoota Islaamaa Chirootti argamu yoo ta'u, Qur'aana hifzii fi barnoota Islaamaa irratti hojjetu dha.",
-aboutText2:"Barattoonni Qur'aanaa fi beekumsa faayidaa qabu akka qabaatan gargaaruun kaayyoo keenya.",
-mission:"Ergama Keenya",missionText:"Naannoo barnoota Qur'aanaa fi barnoota Islaamaaf mijataa ta'e uumuudha.",
-m1:"Qur'aana hifzii fi qara'aa",m2:"Beekumsa Islaamaa",m3:"Aadaa gaarii fi itti gaafatamummaa",m4:"Gumaacha hawaasaa",
-learning:"BARNOOTA MARKAZICHAA",programTitle:"Sagantaalee Barnootaa",programIntro:"Sagantaalee Qur'aanaa fi beekumsa Islaamaa irratti xiyyeeffatan.",
-guidance:"QAJEEFLAMA FI TAJAAJILA",leadTitle:"Hoggansa Dhaabbatichaa",founder:"Hundeeessaa",director:"Daarektara",
-worship:"IDDOO IBAADAA",masjidTitle:"Masjiida Towbaa",masjidText:"Masjiidni Towbaa jireenya amantii fi hawaasa dhaabbatichaa keessatti gahee qaba.",
-moments:"SUURAA FI MIIDIYAA",galleryTitle:"Kuusaa Suuraa",galleryIntro:"Suuraaleen dhaabbatichaa asitti mul'atu.",
-audioVideo:"SAGALEE FI VIIDIYOO",mediaTitle:"Qara'aa Qur'aanaa fi Viidiyoo Barnootaa",
-updates:"ODEEFFANNOO HAARAA",newsTitle:"Oduu fi Beeksisa",reach:"NU QUUNNAMAA",
-contactTitle:"Markazul Towbaa Quunnamaa",contactText:"Daawwannaa fi odeeffannoo dabalataaf dhaabbaticha quunnamaa.",
-address:"Teessoo",yearLabel:"Bara Hundeeffamaa",pending:"Odeeffannoon mootummaa itti dabalama",findUs:"Chiro keessatti nu argadhaa",rights:"Mirgi hundi eegamaadha."
-},
-ar:{
-home:"الرئيسية",about:"من نحن",programs:"البرامج",leadership:"الإدارة",masjid:"المسجد",gallery:"الصور",media:"الوسائط",news:"الأخبار",contact:"اتصل بنا",
-eyebrow:"مركز التعليم الإسلامي والقرآن",
-heroTitle:'تنمية <em>العلم والإيمان</em> وحسن الأخلاق',
-heroText:"مركز مخصص لتحفيظ القرآن الكريم والعلوم الإسلامية وخدمة المجتمع.",
-discover:"اكتشف مركزنا",ourPrograms:"برامجنا",founded:"سنة التأسيس",students:"الطلاب",location:"شرق أوروميا، إثيوبيا",
-who:"من نحن",aboutTitle:"جذورنا في القرآن وهدايتنا بالعلم.",
-aboutText:"مركز التوبة مؤسسة تعليمية إسلامية في شيرو تهتم بتحفيظ القرآن والتعليم الإسلامي.",
-aboutText2:"نسعى إلى مساعدة الطلاب على الارتباط بالقرآن والعلم النافع.",
-mission:"رسالتنا",missionText:"توفير بيئة مناسبة لتعلم القرآن والتعليم الإسلامي.",
-m1:"حفظ القرآن وتلاوته",m2:"العلوم الإسلامية",m3:"الأخلاق الحسنة والمسؤولية",m4:"خدمة المجتمع",
-learning:"التعليم في المركز",programTitle:"البرامج التعليمية",programIntro:"برامج تركز على القرآن والعلوم الإسلامية.",
-guidance:"التوجيه والخدمة",leadTitle:"إدارة المؤسسة",founder:"المؤسس",director:"المدير",
-worship:"مكان العبادة",masjidTitle:"مسجد التوبة",masjidText:"مسجد التوبة جزء من الحياة الروحية والاجتماعية للمؤسسة.",
-moments:"الصور والوسائط",galleryTitle:"معرض الصور",galleryIntro:"صور المؤسسة الرسمية.",
-audioVideo:"الصوت والفيديو",mediaTitle:"تلاوات القرآن والفيديوهات التعليمية",
-updates:"آخر المستجدات",newsTitle:"الأخبار والإعلانات",reach:"تواصل معنا",
-contactTitle:"تواصل مع مركز التوبة",contactText:"للزيارة والاستفسار يرجى التواصل مع المؤسسة.",
-address:"الموقع",yearLabel:"تأسس",pending:"ستضاف البيانات الرسمية",findUs:"اعثر علينا في شيرو",rights:"جميع الحقوق محفوظة."
+discover:"Giddugala Keenya Beekaa →",ourPrograms:"Sagantaalee Keenya",
+founded:"Bara Hundeeffamaa",students:"Barattoota",
+location:"Bahaa Oromiyaa, Itoophiyaa",who:"NUTI EENYU?",
+aboutTitle:"Qur'aanaan hundeeffamne; beekumsaan qajeelfamne.",
+aboutText:"At-Tawbaa Wirtuu Hifzii fi Barnoota Qur’aanaa Magaalaa Ciroo.",
+aboutText2:"Dhaabbata barnoota Qur'aanaa hawaasa irratti hundaa'e.",
+mission:"Ergama Keenya",missionText:"Naannoo barnoota Qur'aanaa fi Islaamaa mijataa uumuudha.",
+m1:"Qur'aana hifzii fi qara'aa",m2:"Beekumsa Islaamaa",
+m3:"Aadaa gaarii fi itti gaafatamummaa",m4:"Gumaacha hawaasaaf",
+learning:"BARNOOTA GIDDUGALICHAA",programTitle:"Sagantaalee Barnootaa",
+programIntro:"Sadarkaalee barnootaa fi sagantaalee keenya.",
+guidance:"QAJEEFLAMA FI TAJAAJILA",leadTitle:"Hoggansa Dhaabbatichaa",
+leadIntro:"Hundeeessaa, daarektaraa fi barsiisota keenya.",
+galleryTitle:"Kuusaa Suuraa",newsTitle:"Oduu fi Beeksisa",
+contactTitle:"Markazul Towbaa Quunnamaa"
 },
 am:{
-home:"መነሻ",about:"ስለ እኛ",programs:"ፕሮግራሞች",leadership:"አመራር",masjid:"መስጂድ",gallery:"ፎቶዎች",media:"ሚዲያ",news:"ዜና",contact:"ያግኙን",
+home:"መነሻ",about:"ስለ እኛ",programs:"ፕሮግራሞች",
+leadership:"አመራር",masjid:"መስጂድ",gallery:"ፎቶዎች",
+media:"ሚዲያ",news:"ዜና",contact:"ያግኙን",
 eyebrow:"የእስላማዊ ትምህርትና ቁርአን ማዕከል",
 heroTitle:'እውቀትን፣ እምነትንና <em>መልካም ስነ-ምግባርን</em> ማሳደግ',
 heroText:"ለቁርአን ሒፍዝ፣ ለእስላማዊ እውቀትና ለማህበረሰብ አገልግሎት የተዘጋጀ ማዕከል።",
-discover:"ማዕከላችንን ይወቁ",ourPrograms:"ፕሮግራሞቻችን",founded:"የተመሠረተበት ዓመት",students:"ተማሪዎች",location:"ምስራቅ ኦሮሚያ፣ ኢትዮጵያ",
-who:"ማን ነን",aboutTitle:"በቁርአን ሥር የሰደደ፤ በእውቀት የሚመራ።",
-aboutText:"ማርከዙ ተውባ በቺሮ የሚገኝ የእስላማዊ ትምህርት ተቋም ሲሆን ለቁርአን ሒፍዝና ለእስላማዊ ትምህርት ይሰራል።",
-aboutText2:"ተማሪዎች ከቁርአንና ከጠቃሚ እውቀት ጋር ጠንካራ ግንኙነት እንዲኖራቸው ማገዝ ዓላማችን ነው።",
+discover:"ማዕከላችንን ይወቁ →",ourPrograms:"ፕሮግራሞቻችን",
+founded:"የተመሠረተበት ዓመት",students:"ተማሪዎች",
+location:"ምስራቅ ኦሮሚያ፣ ኢትዮጵያ",
+who:"ማን ነን?",aboutTitle:"በቁርአን ሥር የሰደደ፤ በእውቀት የሚመራ።",
+aboutText:"በቺሮ የሚገኝ የቁርአን ሒፍዝና የአስሩ ቂራአት ማዕከል።",
+aboutText2:"በማህበረሰብ ላይ የተመሠረተ የቁርአን ትምህርት ተቋም።",
 mission:"ተልዕኳችን",missionText:"ለቁርአንና ለእስላማዊ ትምህርት ምቹ አካባቢ ማቅረብ።",
-m1:"የቁርአን ሒፍዝና ቂራአት",m2:"እስላማዊ እውቀት",m3:"መልካም ስነ-ምግባርና ኃላፊነት",m4:"ለማህበረሰብ አገልግሎት",
-learning:"በማዕከሉ የሚሰጥ ትምህርት",programTitle:"የትምህርት ፕሮግራሞች",programIntro:"በቁርአንና በእስላማዊ እውቀት ላይ ያተኮሩ ፕሮግራሞች።",
-guidance:"መመሪያና አገልግሎት",leadTitle:"የተቋሙ አመራር",founder:"መስራች",director:"ዳይሬክተር",
-worship:"የአምልኮ ቦታ",masjidTitle:"መስጂድ ተውባ",masjidText:"መስጂድ ተውባ የተቋሙ መንፈሳዊና ማህበራዊ ሕይወት አካል ነው።",
-moments:"ፎቶና ሚዲያ",galleryTitle:"የፎቶ ማዕከል",galleryIntro:"የተቋሙ ይፋዊ ፎቶዎች።",
-audioVideo:"ድምፅና ቪዲዮ",mediaTitle:"የቁርአን ቂራአትና የትምህርት ቪዲዮዎች",
-updates:"አዳዲስ መረጃዎች",newsTitle:"ዜናና ማስታወቂያዎች",reach:"ያግኙን",
-contactTitle:"ማርከዙ ተውባን ያግኙ",contactText:"ለጉብኝትና ለመረጃ ተቋሙን ያነጋግሩ።",
-address:"አድራሻ",yearLabel:"የተመሠረተበት",pending:"ይፋዊ መረጃ ይጨመራል",findUs:"በቺሮ ያግኙን",rights:"መብቱ በሙሉ የተጠበቀ ነው።"
+m1:"የቁርአን ሒፍዝና ቂራአት",m2:"እስላማዊ እውቀት",
+m3:"መልካም ስነ-ምግባር",m4:"ለማህበረሰብ አስተዋፅኦ",
+learning:"በማዕከሉ የሚሰጥ ትምህርት",
+programTitle:"የትምህርት ፕሮግራሞች",
+programIntro:"የትምህርት ደረጃዎቻችን።",
+guidance:"መመሪያና አገልግሎት",
+leadTitle:"የተቋሙ አመራር",
+leadIntro:"መስራቹን፣ ዳይሬክተሩንና መምህራኑን ያግኙ።",
+galleryTitle:"የፎቶ ማዕከል",newsTitle:"ዜናና ማስታወቂያዎች",
+contactTitle:"ማርከዙ ተውባን ያግኙ"
+},
+ar:{
+home:"الرئيسية",about:"من نحن",programs:"البرامج",
+leadership:"الإدارة",masjid:"المسجد",gallery:"الصور",
+media:"الوسائط",news:"الأخبار",contact:"اتصل بنا",
+eyebrow:"مركز التعليم الإسلامي والقرآن",
+heroTitle:'تنمية <em>العلم والإيمان</em> وحسن الأخلاق',
+heroText:"مركز لتحفيظ القرآن الكريم والعلوم الإسلامية وخدمة المجتمع.",
+discover:"اكتشف مركزنا ←",ourPrograms:"برامجنا",
+founded:"سنة التأسيس",students:"الطلاب",
+location:"شرق أوروميا، إثيوبيا",
+who:"من نحن",aboutTitle:"جذورنا في القرآن وهدايتنا بالعلم.",
+aboutText:"مركز التوبة لتحفيظ القرآن الكريم وتعليمه بالقراءات العشر بمدينة جرو.",
+aboutText2:"مؤسسة تعليمية قرآنية مجتمعية.",
+mission:"رسالتنا",missionText:"توفير بيئة مناسبة لتعلم القرآن والعلوم الإسلامية.",
+m1:"حفظ القرآن وتلاوته",m2:"العلوم الإسلامية",
+m3:"الأخلاق الحسنة",m4:"خدمة المجتمع",
+learning:"التعليم في المركز",programTitle:"البرامج التعليمية",
+programIntro:"المراحل والبرامج التعليمية.",
+guidance:"التوجيه والخدمة",leadTitle:"إدارة المؤسسة",
+leadIntro:"تعرفوا على المؤسس والمدير والمعلمين.",
+galleryTitle:"معرض الصور",newsTitle:"الأخبار والإعلانات",
+contactTitle:"تواصل مع مركز التوبة"
 }
 };
 
-/* LANGUAGE SYSTEM */
-let currentLang=localStorage.getItem("mt-language")||"en";
-function setLanguage(lang){
-currentLang=lang;
-const t=translations[lang]||translations.en;
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-document.querySelectorAll("[data-t]").forEach(el=>{
-const key=el.dataset.t;
+function setLanguage(code){
+const t=translations[code]||translations.en;
+document.documentElement.lang=code;
+document.documentElement.dir=code==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(el=>{
+const key=el.dataset.i;
 if(t[key]!==undefined)el.innerHTML=t[key];
 });
-document.getElementById("lang").value=lang;
-localStorage.setItem("mt-language",lang);
+document.getElementById("lang").value=code;
+try{localStorage.setItem("mt-language",code)}catch(e){}
 }
 document.getElementById("lang").addEventListener("change",e=>setLanguage(e.target.value));
-
-/* INITIAL WEBSITE DATA */
-const defaultPrograms=[
-["۞","Qur'an Memorization","A structured pathway dedicated to memorizing the Holy Qur'an."],
-["۩","Qur'an Recitation","Developing accurate recitation and a deeper connection with the Qur'an."],
-["✦","Islamic Studies","Learning foundational Islamic knowledge and values."],
-["◇","Arabic Learning","Developing understanding of the Arabic language."],
-["☼","Character Development","Encouraging respect, discipline and kindness."],
-["♡","Community Service","Promoting positive contribution to the community."]
-];
-
-function getData(key,defaultValue){
-try{return JSON.parse(localStorage.getItem(key))||defaultValue}
-catch(e){return defaultValue}
-}
-function saveData(key,value){
-localStorage.setItem(key,JSON.stringify(value));
-}
-let programs=getData("mt-programs",defaultPrograms);
-let news=getData("mt-news",[]);
-let media=getData("mt-media",[]);
-let siteInfo=getData("mt-info",{
-founder:"Sheikh Sultan Siraj Usman",
-director:"Muslim Sheikh Hassen",
-location:"Chiro, East Oromia, Ethiopia",
-about:"Markazul Towbaa is an Islamic educational institution in Chiro, dedicated to Qur'an memorization and Islamic learning."
-});
-
-/* INDEXED DB FOR UPLOADS */
-let db;
-const dbRequest=indexedDB.open("MarkazulTowbaaMedia",1);
-dbRequest.onupgradeneeded=e=>{
-e.target.result.createObjectStore("files");
-};
-dbRequest.onsuccess=e=>{db=e.target.result;renderMedia();};
-function storeFile(id,file){
-return new Promise((resolve,reject)=>{
-const tx=db.transaction("files","readwrite");
-tx.objectStore("files").put(file,id);
-tx.oncomplete=resolve;
-tx.onerror=reject;
-});
-}
-function getFile(id){
-return new Promise(resolve=>{
-if(!db)return resolve(null);
-const tx=db.transaction("files","readonly");
-const req=tx.objectStore("files").get(id);
-req.onsuccess=()=>resolve(req.result||null);
-req.onerror=()=>resolve(null);
-});
-}
-function deleteFile(id){
-if(!db)return;
-db.transaction("files","readwrite").objectStore("files").delete(id);
-}
-
-/* RENDER WEBSITE */
-function renderPrograms(){
-document.getElementById("programList").innerHTML=programs.map(p=>
-`<article class="card"><div class="icon">${escapeHTML(p[0])}</div><h3>${escapeHTML(p[1])}</h3><p>${escapeHTML(p[2])}</p></article>`
-).join("");
-}
-function renderNews(){
-document.getElementById("newsList").innerHTML=news.map(n=>
-`<article class="news-card"><small style="color:var(--gold)">${escapeHTML(n.date||"NEWS")}</small><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.text)}</p></article>`
-).join("")||"<p>No announcements yet.</p>";
-}
-function escapeHTML(s){
-return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function renderInfo(){
-document.getElementById("founderName").textContent=siteInfo.founder;
-document.getElementById("directorName").textContent=siteInfo.director;
-document.getElementById("siteLocation").textContent=siteInfo.location;
-}
-async function renderMedia(){
-const gallery=document.getElementById("galleryList");
-const list=document.getElementById("mediaList");
-if(!gallery||!list)return;
-gallery.innerHTML="";
-list.innerHTML="";
-for(const m of media){
-const file=await getFile(m.id);
-if(!file)continue;
-const url=URL.createObjectURL(file);
-let html="";
-if(m.type==="image")html=`<img src="${url}" alt="${escapeHTML(m.title)}"><p>${escapeHTML(m.title)}</p>`;
-if(m.type==="video")html=`<video controls src="${url}"></video><p>${escapeHTML(m.title)}</p>`;
-if(m.type==="audio")html=`<h3>${escapeHTML(m.title)}</h3><audio controls src="${url}"></audio>`;
-if(m.type==="image")gallery.innerHTML+=`<div class="placeholder media-item">${html}</div>`;
-else list.innerHTML+=`<div class="media-card media-item">${html}</div>`;
-}
-if(!gallery.innerHTML)gallery.innerHTML='<div class="placeholder">Official photographs will appear here.</div>';
-if(!list.innerHTML)list.innerHTML='<div class="media-card">Audio and video recordings will appear here.</div>';
-}
-
-/* ADMIN LOGIN - DEMO ONLY */
-function openAdmin(){
-document.getElementById("adminOverlay").style.display="block";
-}
-function closeAdmin(){
-document.getElementById("adminOverlay").style.display="none";
-}
-document.getElementById("loginForm").addEventListener("submit",e=>{
-e.preventDefault();
-const u=document.getElementById("username").value;
-const p=document.getElementById("password").value;
-if(u==="towba"&&p==="12345markaza"){
-document.getElementById("loginArea").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-showTab("overview");
-}else{
-document.getElementById("loginError").textContent="Incorrect username or password.";
-}
-});
-function logout(){
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("loginArea").classList.remove("hidden");
-document.getElementById("password").value="";
-}
-function showTab(tab){
-const area=document.getElementById("adminContent");
-if(tab==="overview"){
-area.innerHTML=`
-<h2>Dashboard Overview</h2>
-<div class="cards">
-<div class="card"><h3>${programs.length}</h3>Programs</div>
-<div class="card"><h3>${news.length}</h3>News posts</div>
-<div class="card"><h3>${media.length}</h3>Media files</div>
-</div>
-<p>Website language: ${currentLang}</p>
-<p>All changes in this demo are stored in this browser.</p>`;
-}
-if(tab==="content"){
-area.innerHTML=`
-<h2>Website Information</h2>
-<label>Founder Name</label><input id="editFounder" value="${escapeHTML(siteInfo.founder)}">
-<label>Director Name</label><input id="editDirector" value="${escapeHTML(siteInfo.director)}">
-<label>Location</label><input id="editLocation" value="${escapeHTML(siteInfo.location)}">
-<label>About Institution</label><textarea id="editAbout">${escapeHTML(siteInfo.about)}</textarea>
-<button class="admin-btn" onclick="saveInfo()">Save Changes</button>`;
-}
-if(tab==="programs"){
-area.innerHTML=`
-<h2>Manage Educational Programs</h2>
-<label>Program Icon</label><input id="newIcon" placeholder="۞">
-<label>Program Name</label><input id="newProgram" placeholder="Program name">
-<label>Description</label><textarea id="newProgramDesc"></textarea>
-<button class="admin-btn" onclick="addProgram()">Add Program</button>
-<div>${programs.map((p,i)=>`
-<div class="item"><b>${escapeHTML(p[1])}</b><p>${escapeHTML(p[2])}</p>
-<button class="admin-btn danger" onclick="removeProgram(${i})">Delete</button></div>`).join("")}</div>`;
-}
-if(tab==="media"){
-area.innerHTML=`
-<h2>Upload Photos, Videos & Audio</h2>
-<label>Media Title</label><input id="mediaTitleInput" placeholder="Enter title">
-<label>Choose file</label><input type="file" id="mediaFile" accept="image/*,video/*,audio/*">
-<p>For this browser demo, keep individual files reasonably small. Large uploads should use Supabase Storage.</p>
-<button class="admin-btn" onclick="uploadMedia()">Upload Media</button>
-<h3>Uploaded Files</h3>
-<div>${media.map((m,i)=>`
-<div class="item">${escapeHTML(m.title)} (${m.type})
-<button class="admin-btn danger" onclick="removeMedia(${i})">Delete</button></div>`).join("")}</div>`;
-}
-if(tab==="news"){
-area.innerHTML=`
-<h2>Manage News & Announcements</h2>
-<label>Title</label><input id="newsTitleInput" placeholder="Announcement title">
-<label>Description</label><textarea id="newsTextInput"></textarea>
-<label>Date</label><input type="date" id="newsDateInput">
-<button class="admin-btn" onclick="addNews()">Publish News</button>
-<h3>Published News</h3>
-${news.map((n,i)=>`
-<div class="item"><b>${escapeHTML(n.title)}</b><p>${escapeHTML(n.text)}</p>
-<button class="admin-btn danger" onclick="removeNews(${i})">Delete</button></div>`).join("")}`;
-}
-}
-function saveInfo(){
-siteInfo={
-founder:document.getElementById("editFounder").value,
-director:document.getElementById("editDirector").value,
-location:document.getElementById("editLocation").value,
-about:document.getElementById("editAbout").value
-};
-saveData("mt-info",siteInfo);
-renderInfo();
-alert("Website information saved.");
-}
-function addProgram(){
-const name=document.getElementById("newProgram").value.trim();
-const desc=document.getElementById("newProgramDesc").value.trim();
-const icon=document.getElementById("newIcon").value.trim()||"✦";
-if(!name)return alert("Enter program name.");
-programs.push([icon,name,desc]);
-saveData("mt-programs",programs);
-renderPrograms();
-showTab("programs");
-}
-function removeProgram(i){
-if(!confirm("Delete this program?"))return;
-programs.splice(i,1);
-saveData("mt-programs",programs);
-renderPrograms();
-showTab("programs");
-}
-async function uploadMedia(){
-const file=document.getElementById("mediaFile").files[0];
-const title=document.getElementById("mediaTitleInput").value.trim();
-if(!file||!title)return alert("Enter a title and choose a file.");
-if(!db)return alert("Media storage is still initializing. Try again.");
-const type=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":file.type.startsWith("audio/")?"audio":null;
-if(!type)return alert("Please choose an image, video or audio file.");
-const id="media-"+Date.now()+"-"+Math.random().toString(36).slice(2);
-try{
-await storeFile(id,file);
-media.push({id,title,type});
-saveData("mt-media",media);
-await renderMedia();
-showTab("media");
-alert("Upload saved in this browser.");
-}catch(e){alert("Could not save this file. Try a smaller file.");}
-}
-function removeMedia(i){
-if(!confirm("Delete this media?"))return;
-deleteFile(media[i].id);
-media.splice(i,1);
-saveData("mt-media",media);
-renderMedia();
-showTab("media");
-}
-function addNews(){
-const title=document.getElementById("newsTitleInput").value.trim();
-const text=document.getElementById("newsTextInput").value.trim();
-const date=document.getElementById("newsDateInput").value;
-if(!title||!text)return alert("Enter a title and description.");
-news.unshift({title,text,date});
-saveData("mt-news",news);
-renderNews();
-showTab("news");
-}
-function removeNews(i){
-if(!confirm("Delete this announcement?"))return;
-news.splice(i,1);
-saveData("mt-news",news);
-renderNews();
-showTab("news");
-}
-
-/* NAVIGATION */
-document.getElementById("menu").addEventListener("click",()=>{
-document.getElementById("links").classList.toggle("open");
-});
-document.querySelectorAll("#links a").forEach(a=>{
-a.addEventListener("click",()=>document.getElementById("links").classList.remove("open"));
-});
-
-/* START */
+document.getElementById("menu").onclick=()=>document.getElementById("links").classList.toggle("open");
+document.getElementById("links").querySelectorAll("a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
 document.getElementById("year").textContent=new Date().getFullYear();
+let currentLang="en";
+try{currentLang=localStorage.getItem("mt-language")||"en"}catch(e){}
 setLanguage(currentLang);
-renderPrograms();
-renderNews();
-renderInfo();
+
+/* ADMIN NAVIGATION */
+function openAdmin(){
+location.hash="admin";
+document.getElementById("publicSite").classList.add("hidden");
+document.getElementById("adminPage").classList.remove("hidden");
+checkAdmin();
+}
+function backToWebsite(){
+location.hash="";
+document.getElementById("adminPage").classList.add("hidden");
+document.getElementById("publicSite").classList.remove("hidden");
+}
+function route(){
+if(location.hash==="#admin")openAdmin();
+else{
+document.getElementById("adminPage").classList.add("hidden");
+document.getElementById("publicSite").classList.remove("hidden");
+}
+}
+window.addEventListener("hashchange",route);
+route();
+
+/* PUBLIC DATA */
+function localized(value,lang=currentLang){
+if(value&&typeof value==="object")return value[lang]||value.en||value.om||Object.values(value)[0]||"";
+return value||"";
+}
+function safeText(v){return String(v??"")}
+function escapeHTML(v){
+return safeText(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+async function loadPublic(){
+try{
+const [people,programs,gallery,recitations,news]=await Promise.all([
+db.from("people").select("*").order("sort_order"),
+db.from("programs").select("*").eq("published",true).order("sort_order"),
+db.from("gallery_items").select("*").eq("published",true).order("sort_order"),
+db.from("recitations").select("*").eq("published",true).order("created_at",{ascending:false}),
+db.from("news").select("*").eq("published",true).order("created_at",{ascending:false})
+]);
+if(!people.error&&people.data.length){
+document.getElementById("peopleList").innerHTML=people.data.map(p=>`
+<article class="leader">
+${p.image_url?`<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}">`:`<div class="avatar">${escapeHTML((p.name||"?")[0])}</div>`}
+<h3>${escapeHTML(p.name)}</h3>
+<p>${escapeHTML(localized(p.title))}</p>
+<p>${escapeHTML(localized(p.bio))}</p>
+</article>`).join("");
+}
+if(!programs.error&&programs.data.length){
+document.getElementById("programList").innerHTML=programs.data.map(p=>`
+<article class="card">
+${p.image_url?`<img style="width:100%;height:130px;object-fit:cover;border-radius:8px" src="${escapeHTML(p.image_url)}">`:""}
+<h3>${escapeHTML(localized(p.title))}</h3>
+<p>${escapeHTML(localized(p.description))}</p>
+</article>`).join("");
+}
+if(!gallery.error){
+document.getElementById("galleryList").innerHTML=gallery.data.map(g=>`
+<div class="gallery-item"><img src="${escapeHTML(g.media_url)}" alt="${escapeHTML(localized(g.title))}"><p>${escapeHTML(localized(g.title))}</p></div>`).join("");
+}
+if(!recitations.error){
+document.getElementById("recitationList").innerHTML=recitations.data.map(r=>`
+<div class="media-card"><h3>${escapeHTML(localized(r.title))}</h3><p>${escapeHTML(localized(r.description))}</p><audio controls src="${escapeHTML(r.audio_url)}"></audio></div>`).join("");
+}
+if(!news.error){
+document.getElementById("newsList").innerHTML=news.data.map(n=>`
+<article class="news-card"><small>MARKAZUL TOWBAA</small><h3>${escapeHTML(localized(n.title))}</h3><p>${escapeHTML(localized(n.content))}</p></article>`).join("");
+}
+const {data:videos}=await db.storage.from("videos").list("",{limit:30});
+if(videos){
+document.getElementById("videoList").innerHTML=videos.filter(f=>f.name!=="."&&f.name!=="..").map(f=>{
+const url=db.storage.from("videos").getPublicUrl(f.name).data.publicUrl;
+return `<div class="media-card"><h3>${escapeHTML(f.name)}</h3><video controls playsinline src="${escapeHTML(url)}"></video></div>`;
+}).join("");
+}
+}catch(e){console.error("Public content error:",e)}
+}
+loadPublic();
+
+/* ADMIN AUTHENTICATION */
+const loginScreen=document.getElementById("loginScreen");
+const dashboard=document.getElementById("dashboard");
+const loginMessage=document.getElementById("loginMessage");
+const logoutBtn=document.getElementById("logoutBtn");
+let activeTable="people";
+
+async function checkAdmin(){
+const {data:{session}}=await db.auth.getSession();
+if(!session){
+loginScreen.classList.remove("hidden");
+dashboard.classList.add("hidden");
+logoutBtn.classList.add("hidden");
+return;
+}
+const {data:profile,error}=await db.from("profiles")
+.select("role").eq("id",session.user.id).single();
+if(error||profile?.role!=="admin"){
+await db.auth.signOut();
+loginScreen.classList.remove("hidden");
+dashboard.classList.add("hidden");
+loginMessage.textContent="Admin access denied. Your profile role must be admin.";
+return;
+}
+loginScreen.classList.add("hidden");
+dashboard.classList.remove("hidden");
+logoutBtn.classList.remove("hidden");
+document.getElementById("adminEmail").textContent="Signed in: "+session.user.email;
+loadOverview();
+}
+
+document.getElementById("loginBtn").onclick=async()=>{
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+if(!email||!password){loginMessage.textContent="Enter email and password.";return;}
+loginMessage.textContent="Signing in...";
+const {error}=await db.auth.signInWithPassword({email,password});
+if(error){loginMessage.textContent=error.message;return;}
+await checkAdmin();
+};
+logoutBtn.onclick=async()=>{
+await db.auth.signOut();
+checkAdmin();
+};
+db.auth.onAuthStateChange(()=>{if(location.hash==="#admin")setTimeout(checkAdmin,100)});
+
+/* ADMIN TABS */
+document.querySelectorAll(".sidebar button").forEach(btn=>{
+btn.onclick=()=>{
+document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+document.querySelectorAll(".admin-tab").forEach(t=>t.classList.add("hidden"));
+if(btn.dataset.tab==="overview"){
+document.getElementById("overviewTab").classList.remove("hidden");
+}else if(btn.dataset.tab==="settings"){
+document.getElementById("settingsTab").classList.remove("hidden");
+loadSettings();
+}else{
+document.getElementById("managerTab").classList.remove("hidden");
+activeTable=btn.dataset.tab;
+buildForm(activeTable);
+loadItems(activeTable);
+}
+};
+});
+
+/* TABLE DEFINITIONS */
+const configs={
+people:{
+title:"People: Founder, Director & Teachers",
+bucket:"photos",
+fields:[
+{key:"name",label:"Full name",type:"text",required:true},
+{key:"category",label:"Category: founder / director / teacher",type:"text"},
+{key:"title",label:"Position / title (English)",type:"text"},
+{key:"title_om",label:"Position / title (Afaan Oromo)",type:"text"},
+{key:"title_ar",label:"Position / title (Arabic)",type:"text"},
+{key:"bio",label:"Biography (English)",type:"textarea"},
+{key:"bio_om",label:"Biography (Afaan Oromo)",type:"textarea"},
+{key:"bio_ar",label:"Biography (Arabic)",type:"textarea"},
+{key:"image_url",label:"Photo URL (or upload below)",type:"text"},
+{key:"sort_order",label:"Display order",type:"number"}
+]
+},
+programs:{
+title:"Educational Programs",
+bucket:"photos",
+fields:[
+{key:"title",label:"Title (English)",type:"text",required:true},
+{key:"title_om",label:"Title (Afaan Oromo)",type:"text"},
+{key:"title_ar",label:"Title (Arabic)",type:"text"},
+{key:"description",label:"Description (English)",type:"textarea"},
+{key:"description_om",label:"Description (Afaan Oromo)",type:"textarea"},
+{key:"description_ar",label:"Description (Arabic)",type:"textarea"},
+{key:"image_url",label:"Image URL",type:"text"},
+{key:"sort_order",label:"Display order",type:"number"},
+{key:"published",label:"Publish? (yes/no)",type:"select"}
+]
+},
+gallery_items:{
+title:"Photo Gallery",
+bucket:"photos",
+fields:[
+{key:"title",label:"Photo title (English)",type:"text",required:true},
+{key:"title_om",label:"Photo title (Afaan Oromo)",type:"text"},
+{key:"title_ar",label:"Photo title (Arabic)",type:"text"},
+{key:"media_url",label:"Image URL (or upload below)",type:"text"},
+{key:"caption",label:"Caption",type:"textarea"},
+{key:"sort_order",label:"Display order",type:"number"},
+{key:"published",label:"Publish? (yes/no)",type:"select"}
+]
+},
+recitations:{
+title:"Qur'an Recitations",
+bucket:"recitations",
+fields:[
+{key:"title",label:"Recitation title (English)",type:"text",required:true},
+{key:"title_om",label:"Title (Afaan Oromo)",type:"text"},
+{key:"title_ar",label:"Title (Arabic)",type:"text"},
+{key:"description",label:"Description",type:"textarea"},
+{key:"audio_url",label:"Audio URL (or upload below)",type:"text"},
+{key:"published",label:"Publish? (yes/no)",type:"select"}
+]
+},
+news:{
+title:"News & Announcements",
+bucket:"photos",
+fields:[
+{key:"title",label:"Title (English)",type:"text",required:true},
+{key:"title_om",label:"Title (Afaan Oromo)",type:"text"},
+{key:"title_ar",label:"Title (Arabic)",type:"text"},
+{key:"content",label:"Content (English)",type:"textarea"},
+{key:"content_om",label:"Content (Afaan Oromo)",type:"textarea"},
+{key:"content_ar",label:"Content (Arabic)",type:"textarea"},
+{key:"image_url",label:"Image URL",type:"text"},
+{key:"published",label:"Publish? (yes/no)",type:"select"}
+]
+}
+};
+
+function buildForm(table){
+const config=configs[table];
+if(!config)return;
+document.getElementById("managerTitle").textContent=config.title;
+document.getElementById("formTitle").textContent="Add New Content";
+document.getElementById("editId").value="";
+const fields=document.getElementById("formFields");
+fields.innerHTML="";
+config.fields.forEach(f=>{
+const wrap=document.createElement("div");
+const label=document.createElement("label");
+label.textContent=f.label;
+const input=f.type==="textarea"?document.createElement("textarea"):document.createElement("input");
+input.className="admin-input";
+input.id="field_"+f.key;
+input.dataset.field=f.key;
+if(f.type==="number")input.type="number";
+else if(f.type==="text")input.type="text";
+if(f.type==="select"){
+const opt1=document.createElement("option");opt1.value="true";opt1.textContent="Yes";
+const opt2=document.createElement("option");opt2.value="false";opt2.textContent="No";
+input.append(opt1,opt2);
+}
+if(f.required)input.required=true;
+wrap.append(label,input);
+fields.append(wrap);
+});
+const uploadWrap=document.createElement("div");
+uploadWrap.innerHTML='<label>Upload file directly</label><input id="mediaFile" class="admin-input" type="file">';
+fields.append(uploadWrap);
+document.getElementById("formMessage").textContent="";
+}
+
+function formValue(key){
+const el=document.getElementById("field_"+key);
+if(!el)return null;
+if(el.tagName==="SELECT")return el.value==="true";
+if(key==="sort_order")return el.value===""?0:Number(el.value);
+return el.value.trim();
+}
+
+function jsonField(en,om,ar){
+const result={};
+if(en)result.en=en;
+if(om)result.om=om;
+if(ar)result.ar=ar;
+return result;
+}
+
+async function uploadMedia(file,bucket){
+const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+safe;
+const {error}=await db.storage.from(bucket).upload(path,file,{upsert:false});
+if(error)throw error;
+return db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
+
+document.getElementById("contentForm").onsubmit=async e=>{
+e.preventDefault();
+const config=configs[activeTable];
+const msg=document.getElementById("formMessage");
+msg.textContent="Saving...";
+try{
+const row={};
+config.fields.forEach(f=>{row[f.key]=formValue(f.key)});
+
+if(config.fields.some(f=>f.key==="title")){
+row.title=jsonField(row.title,row.title_om,row.title_ar);
+delete row.title_om;delete row.title_ar;
+}
+if(config.fields.some(f=>f.key==="description")){
+row.description=jsonField(row.description,row.description_om,row.description_ar);
+delete row.description_om;delete row.description_ar;
+}
+if(config.fields.some(f=>f.key==="content")){
+row.content=jsonField(row.content,row.content_om,row.content_ar);
+delete row.content_om;delete row.content_ar;
+}
+if(config.fields.some(f=>f.key==="bio")){
+row.bio=jsonField(row.bio,row.bio_om,row.bio_ar);
+delete row.bio_om;delete row.bio_ar;
+}
+if(config.fields.some(f=>f.key==="title")&&activeTable==="people"){
+row.title=jsonField(row.title,row.title_om,row.title_ar);
+delete row.title_om;delete row.title_ar;
+}
+
+const file=document.getElementById("mediaFile").files[0];
+if(file){
+const bucket=config.bucket;
+const url=await uploadMedia(file,bucket);
+if(activeTable==="people"||activeTable==="programs"||activeTable==="news")row.image_url=url;
+if(activeTable==="gallery_items")row.media_url=url;
+if(activeTable==="recitations")row.audio_url=url;
+}
+
+const id=document.getElementById("editId").value;
+let result;
+if(id)result=await db.from(activeTable).update(row).eq("id",id);
+else result=await db.from(activeTable).insert(row);
+if(result.error)throw result.error;
+
+msg.textContent="Saved successfully!";
+document.getElementById("contentForm").reset();
+document.getElementById("editId").value="";
+document.getElementById("formTitle").textContent="Add New Content";
+await loadItems(activeTable);
+await loadPublic();
+await loadOverview();
+}catch(err){
+msg.textContent="Error: "+err.message;
+}
+};
+document.getElementById("cancelEdit").onclick=()=>{
+document.getElementById("contentForm").reset();
+document.getElementById("editId").value="";
+document.getElementById("formTitle").textContent="Add New Content";
+};
+
+async function loadItems(table){
+const list=document.getElementById("contentList");
+list.textContent="Loading...";
+const {data,error}=await db.from(table).select("*").order("created_at",{ascending:false});
+if(error){list.textContent=error.message;return}
+list.innerHTML="";
+if(!data.length){list.textContent="No content yet. Add your first item above.";return}
+data.forEach(item=>{
+const card=document.createElement("div");
+card.className="admin-item";
+const title=localized(item.title)||item.name||"Untitled";
+card.innerHTML=`
+${item.image_url||item.media_url?`<img src="${escapeHTML(item.image_url||item.media_url)}">`:""}
+<h3>${escapeHTML(title)}</h3>
+<p class="muted">${escapeHTML(item.category||"")}</p>
+<div class="actions">
+<button class="admin-button secondary edit">Edit</button>
+<button class="admin-button danger delete">Delete</button>
+</div>`;
+card.querySelector(".edit").onclick=()=>editItem(table,item);
+card.querySelector(".delete").onclick=()=>deleteItem(table,item.id);
+list.append(card);
+});
+}
+
+function editItem(table,item){
+buildForm(table);
+document.getElementById("editId").value=item.id;
+document.getElementById("formTitle").textContent="Edit Content";
+const fields=configs[table].fields;
+fields.forEach(f=>{
+const el=document.getElementById("field_"+f.key);
+if(!el)return;
+let val=item[f.key];
+if(["title","description","content","bio"].includes(f.key)){
+val=localized(item[f.key],"en");
+}
+if(f.key==="title_om")val=localized(item.title,"om");
+if(f.key==="title_ar")val=localized(item.title,"ar");
+if(f.key==="description_om")val=localized(item.description,"om");
+if(f.key==="description_ar")val=localized(item.description,"ar");
+if(f.key==="content_om")val=localized(item.content,"om");
+if(f.key==="content_ar")val=localized(item.content,"ar");
+if(f.key==="bio_om")val=localized(item.bio,"om");
+if(f.key==="bio_ar")val=localized(item.bio,"ar");
+if(f.type==="select")el.value=String(item[f.key]??true);
+else el.value=val??"";
+});
+document.getElementById("formMessage").textContent="Editing selected item.";
+document.getElementById("contentForm").scrollIntoView({behavior:"smooth"});
+}
+
+async function deleteItem(table,id){
+if(!confirm("Are you sure you want to delete this item?"))return;
+const {error}=await db.from(table).delete().eq("id",id);
+if(error){alert(error.message);return}
+await loadItems(table);await loadPublic();await loadOverview();
+}
+
+async function loadOverview(){
+const tables=["people","programs","gallery_items","news"];
+const ids=["countPeople","countPrograms","countGallery","countNews"];
+for(let i=0;i<tables.length;i++){
+const {count}=await db.from(tables[i]).select("*",{count:"exact",head:true});
+document.getElementById(ids[i]).textContent=count??0;
+}
+}
+
+/* SITE SETTINGS */
+async function loadSettings(){
+const {data,error}=await db.from("site_settings").select("*").limit(1).maybeSingle();
+if(error){document.getElementById("settingsMessage").textContent=error.message;return}
+if(!data)return;
+document.getElementById("settingName").value=localized(data.institution_name,"en");
+document.getElementById("settingNameOm").value=localized(data.institution_name,"om");
+document.getElementById("settingNameAr").value=localized(data.institution_name,"ar");
+document.getElementById("settingAddress").value=localized(data.address,"en")||data.address||"";
+document.getElementById("settingPhone").value=data.phone||"";
+document.getElementById("settingEmail").value=data.email||"";
+}
+document.getElementById("settingsForm").onsubmit=async e=>{
+e.preventDefault();
+const msg=document.getElementById("settingsMessage");
+msg.textContent="Saving settings...";
+try{
+let logo_url=null;
+const file=document.getElementById("settingLogo").files[0];
+if(file)logo_url=await uploadMedia(file,"photos");
+const row={
+institution_name:jsonField(
+document.getElementById("settingName").value,
+document.getElementById("settingNameOm").value,
+document.getElementById("settingNameAr").value
+),
+address:{en:document.getElementById("settingAddress").value},
+phone:document.getElementById("settingPhone").value,
+email:document.getElementById("settingEmail").value
+};
+if(logo_url)row.logo_url=logo_url;
+const {data:existing,error:readError}=await db.from("site_settings").select("id").limit(1).maybeSingle();
+if(readError)throw readError;
+let result;
+if(existing)result=await db.from("site_settings").update(row).eq("id",existing.id);
+else result=await db.from("site_settings").insert(row);
+if(result.error)throw result.error;
+if(logo_url){
+document.getElementById("siteLogo").src=logo_url;
+}
+msg.textContent="Settings saved successfully.";
+}catch(err){msg.textContent="Error: "+err.message}
+};
+
+/* STORAGE VIDEOS */
+document.getElementById("refreshBtn").onclick=()=>loadItems(activeTable);
+
+/* LOAD EXISTING CONTENT */
+async function startApp(){
+await loadPublic();
+if(location.hash==="#admin")await checkAdmin();
+}
+startApp();
 </script>
 </body>
 </html>
